@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoQuest - Location Adventure Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>🗺️ GeoQuest</h1>
+            <div class="location-status">
+                <span id="location-indicator">📍 Locating...</span>
+            </div>
+        </header>
+
+        <main>
+            <div id="welcome-screen" class="screen active">
+                <div class="welcome-content">
+                    <h2>Ready for an adventure?</h2>
+                    <p>Explore your city with friends and complete exciting location-based challenges!</p>
+                    <button id="start-game-btn" class="btn primary">Start Adventure</button>
+                    <button id="join-game-btn" class="btn secondary">Join Friends</button>
+                </div>
+            </div>
+
+            <div id="game-screen" class="screen">
+                <div class="game-header">
+                    <div class="score">
+                        <span>Score: <span id="score">0</span></span>
+                        <span>Players: <span id="player-count">1</span></span>
+                    </div>
+                </div>
+
+                <div id="current-task" class="task-card">
+                    <h3 id="task-title">Finding your first challenge...</h3>
+                    <p id="task-description">Please enable location services to start your adventure!</p>
+                    <div class="task-progress">
+                        <div id="distance-indicator">Distance: Calculating...</div>
+                        <div class="progress-bar">
+                            <div id="progress-fill"></div>
+                        </div>
+                    </div>
+                    <button id="complete-task-btn" class="btn primary" disabled>Complete Task</button>
+                </div>
+
+                <div class="game-actions">
+                    <button id="hint-btn" class="btn secondary">💡 Get Hint</button>
+                    <button id="skip-btn" class="btn secondary">⏭️ Skip Task</button>
+                    <button id="friends-btn" class="btn secondary">👥 Friends</button>
+                </div>
+
+                <div id="mini-map" class="mini-map">
+                    <div class="map-placeholder">Map loading...</div>
+                </div>
+            </div>
+
+            <div id="friends-screen" class="screen">
+                <h2>Friends & Teams</h2>
+                <div class="friends-list">
+                    <div class="friend-item">
+                        <span>🟢 You</span>
+                        <span class="score">0 pts</span>
+                    </div>
+                </div>
+                <div class="friend-actions">
+                    <input type="text" id="friend-code-input" placeholder="Enter friend code">
+                    <button id="add-friend-btn" class="btn primary">Add Friend</button>
+                </div>
+                <button id="back-to-game-btn" class="btn secondary">Back to Game</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/geolocation.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/multiplayer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
